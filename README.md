@@ -33,6 +33,6 @@ The `main` branch of `shrut10/portfolio` is connected to Vercel and serves **jay
 
 ## Design
 
-A pure black background, neon green links, cyan and lilac accents, compact section headings and square bordered buttons. The font stack uses the device’s Comic Sans MS with a locally bundled Comic Neue fallback. Original canvas sprites and SVG icons are used; no extracted game artwork is included.
+A pure black background, neon green links, cyan and lilac accents, compact section headings and square bordered buttons. IBM Plex Sans and the italic IBM Plex Serif wordmark are served from the site itself. Original canvas sprites and SVG icons are used; no extracted game artwork is included.
 
 The layout adapts restrained forum and technical personal-site patterns: clear sections, links before supporting metadata, visible button borders and subtle pressed states. Keyboard focus styles, a skip link, a mobile menu with Escape support and reduced-motion styling are included.

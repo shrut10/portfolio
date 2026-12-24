@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <path fill="#000" d="M0 0h1200v630H0z"/>
-  <text x="90" y="172" font-family="Comic Sans MS, Comic Neue, cursive" font-size="64" fill="#ededed">shruthi</text>
+  <text x="90" y="172" font-family="IBM Plex Serif, Georgia, serif" font-style="italic" font-weight="600" font-size="74" fill="#ededed">shruthi</text>
   <path stroke="#2c2c2c" d="M90 222h1020"/>
-  <text x="90" y="320" font-family="Comic Sans MS, Comic Neue, cursive" font-size="34" fill="#39ff14">Brain computer interfaces and agentic AI</text>
-  <text x="90" y="386" font-family="Comic Sans MS, Comic Neue, cursive" font-size="29" fill="#b1b1b1">IntentLab / GeneCraft / Writing</text>
-  <text x="90" y="538" font-family="Comic Sans MS, Comic Neue, cursive" font-size="25" fill="#b1b1b1">jayashruthi.com</text>
+  <text x="90" y="320" font-family="IBM Plex Sans, Helvetica Neue, sans-serif" font-size="34" fill="#39ff14">Brain computer interfaces and agentic AI</text>
+  <text x="90" y="386" font-family="IBM Plex Sans, Helvetica Neue, sans-serif" font-size="29" fill="#b1b1b1">IntentLab / GeneCraft / Writing</text>
+  <text x="90" y="538" font-family="IBM Plex Sans, Helvetica Neue, sans-serif" font-size="25" fill="#b1b1b1">jayashruthi.com</text>
 </svg>

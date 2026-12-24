@@ -48,13 +48,13 @@ You can use paragraphs that sound like you. Keep the measured results, dataset a
 - `lib/seo.js`: connects the pages, Person identity, GitHub/LinkedIn profiles and projects using structured data.
 - `app/layout.jsx`: shared metadata, crawl settings and the Person/website information. Individual page files use `pageMetadata(...)`.
 - `components/ThrongletField.jsx`: the canvas landscape, original sprites and brief settling movement. The field is passive and displays only the scene and its attributed quote.
-- `app/styles/globals.css`: colours, fonts, borders, spacing and button styling. The black palette and Comic Sans font stack are at the top. The shared layout and control styles are defined in the same file.
+- `app/styles/globals.css`: colours, fonts, borders, spacing and button styling. The black palette and IBM Plex font families are at the top. The shared layout and control styles are defined in the same file.
 - `components/FeaturedProject.jsx`: the GeneCraft and IntentLab feature layouts; their text comes from `content/site.js`.
 - `public/projects/`: your GeneCraft screenshot, an actual capture of the IntentLab demo, the tree outage exploration chart and the published model comparison figure.
 - `public/social-card.svg` and `public/social-card.png`: the preview image used when the site is shared. If you edit the SVG, regenerate the PNG with `npm run social-image`.
 - `app/sitemap.js`: add any new page URLs and change `lastModified` when making a substantive update.
 
-The field uses original pixel sprites drawn on a canvas, inspired by the creatures in Black Mirror’s Plaything. It uses no extracted game artwork or language model. The scene moves for up to four seconds while visible, then remains still; a reduced-motion preference shows a still scene from the start. Comic Sans MS is used when installed on the visitor’s device, with Comic Neue served from the website as a fallback.
+The field uses original pixel sprites drawn on a canvas, inspired by the creatures in Black Mirror’s Plaything. It uses no extracted game artwork or language model. The scene moves for up to four seconds while visible, then remains still; a reduced-motion preference shows a still scene from the start.
 
 ## Preview your changes
 
@@ -124,7 +124,7 @@ Use British English and direct explanatory wording without sentence full stops, 
 
 The page background is pure black, with neon green links, cyan and lilac accents, grey body text and restrained borders. Compact heading strips, square bordered buttons with subtle inset pressed states, and selected writing rows with muted dates give the layout definition. The Thronglets landscape contains layered mountains, fir trees and fog, with no title, buttons or instructions around the scene.
 
-The font stack starts with the device’s Comic Sans MS. [Comic Neue](https://fontsource.org/fonts/comic-neue/use) is bundled as an open-licensed fallback.
+The site serves IBM Plex Sans and IBM Plex Serif from `public/fonts` with their SIL licences. The Latin WOFF2 files are from Fontsource 5.3.1. Edit the data source, research question and limits in the `intentlab` section of `content/site.js`.
 
 ### Reference notes
 

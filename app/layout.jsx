@@ -1,5 +1,3 @@
-import '@fontsource/comic-neue/latin-400.css';
-import '@fontsource/comic-neue/latin-700.css';
 import './styles/globals.css';
 import ClientLayout from './ClientLayout';
 import StructuredData from '@/components/StructuredData';

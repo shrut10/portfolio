@@ -4,7 +4,7 @@ export const search = {
   url: 'https://jayashruthi.com',
   // Public Google Search Console ownership tag. Keep it to retain verification.
   googleVerification: 'e2uYNDMLv7C4VR3yh99oXCBTTPMWzswm8SipEACvwoc',
-  updated: '2026-11-23',
+  updated: '2026-12-24',
   personDescription: 'Jayashruthi Rajesh Babu, also known as Shruthi or Jaya, is a University of Leeds data science student building brain computer interface, EEG decoding, agentic AI and machine learning projects, including IntentLab and GeneCraft',
   topics: ['Brain computer interfaces (BCI)', 'Neurotechnology', 'EEG decoding', 'Motor imagery', 'Neuroscience', 'Computational neuroscience', 'Agentic AI', 'AI agents', 'Machine learning', 'Consciousness and cognition'],
   pages: {
@@ -27,9 +27,9 @@ export const search = {
       path: '/projects/intentlab',
       title: 'IntentLab: EEG & BCI | Jayashruthi Rajesh Babu',
       description: 'IntentLab by Jayashruthi Rajesh Babu (Shruthi): recorded EEG motor imagery decoding, model evaluation and a public demo, listed in NeuroTechX’s Awesome BCI',
-      image: '/projects/intentlab.png?v=neon-20261110',
+      image: '/projects/intentlab.png?v=plex-20261224',
       imageAlt: 'IntentLab recorded EEG decoding and confidence controls, a BCI project by Jayashruthi Rajesh Babu',
-      imageWidth: 1440, imageHeight: 900,
+      imageWidth: 1440, imageHeight: 990,
     },
     genecraft: {
       path: '/projects/genecraft',
