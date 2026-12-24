@@ -15,132 +15,128 @@ export const profile = {
 };
 
 export const home = {
-  intro: 'I’m Shruthi, a final year data science student at the University of Leeds. I’m curious about how we might navigate virtual worlds with brain signals and what software agents remember when we log off.',
-  moreAbout: 'More about me',
-  valleyAlt: 'A little black and white dog watches the sunset over a winding river, with pine trees, pink heather and cottages in the valley.',
-  newsLabel: 'IntentLab research',
-  newsTitle: 'Who gets to move the cursor?',
-  newsText: 'At 75% confidence my decoder got 24 of 27 commands right. When I plotted all 945 trials by participant, I realised the cursor would never have moved for 17 of the 21 people.',
-  newsButton: 'Explore the 945 trials',
-  newsHref: 'https://intentlab-bci.vercel.app/#trial-explorer',
-  newsResourceLabel: 'Included in NeuroTechX’s Awesome BCI resources',
-  projectsHeading: 'Projects',
-  projectsIntro: 'Brain computer interfaces, AI agents and machine learning projects',
-  writingHeading: 'Writing',
-  writingIntro: 'AI agents, machine minds and the futures imagined in science fiction',
-  contactHeading: 'Contact',
-  contactText: 'Enquiries about projects, research and AI or ML opportunities',
-};
-
-export const thronglets = {
-  // Plaything English subtitles, 00:11:39.400 to 00:11:44.400
-  // Also quoted at https://recenserie.com/black-mirror-7x04-recensione-netflix-thronglets.html
-  quote: 'You’re looking at the first lifeforms in history whose biology is entirely digital',
-  speaker: 'Colin Ritman',
-  source: 'Black Mirror, Plaything',
-  sourceUrl: 'https://www.netflix.com/tudum/articles/black-mirror-plaything-ending-explained',
+  eeg: 'Decoding imagined hand movements from EEG',
+  agents: 'Minecraft agents that remember unfinished jobs',
+  wind: 'Wind and terrain on days with tree faults',
 };
 
 // Headings, navigation and short labels used across the site.
 export const ui = {
-  navigation: [{ href: '/', label: 'Home' }, { href: '/projects', label: 'Projects' }, { href: '/blog', label: 'Writing' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }],
+  navigation: [{ href: '/', label: 'Home' }, { href: '/projects', label: 'Projects' }, { href: '/blog', label: 'Writing' }, { href: '/about', label: 'About' }],
   projectsButton: 'Projects', aboutButton: 'About', allProjects: 'All projects',
   allWriting: 'All writing', contactButton: 'Contact', codeButton: 'Source code',
   projectButton: 'About the project', demoButton: 'Try the demo', backProjects: '← Back to projects',
-  projectsTitle: 'Projects', projectsIntro: 'Projects in brain computer interfaces, agentic AI and machine learning',
+  projectsTitle: 'Projects', projectsIntro: 'EEG experiments, software agents and statistical modelling',
   moreProjects: 'More projects', githubButton: 'More on GitHub',
   writingTitle: 'Writing',
-  writingIntro: 'I write about what happens when software can act on its own, when a brain becomes an interface, and when science fiction gives me a way to think about either.',
-  mediumButton: 'Follow me on Medium',
+  writingIntro: 'Essays on software agents, brain computer interfaces and the questions science fiction raises about both',
+  mediumButton: 'Medium archive',
   emailButton: 'Email', letterTo: 'Email',
-  contactLinks: [{ title: 'GitHub', text: 'Project repositories', key: 'github' }, { title: 'University code', text: 'Coursework and group projects', key: 'universityGithub' }, { title: 'LinkedIn', text: 'Work and opportunities', key: 'linkedin' }],
+  contactLinks: [
+    { title: 'LinkedIn', key: 'linkedin' },
+    { title: 'GitHub', key: 'github' },
+    { title: 'University GitHub', key: 'universityGithub' },
+    { title: 'Medium', key: 'medium' },
+  ],
   footerGithub: 'GitHub', footerUniversity: 'University code', footerLinkedin: 'LinkedIn', footerEmail: 'Email',
 };
 
 export const genecraft = {
   title: 'GeneCraft',
-  kind: 'Minecraft · Agent sandbox',
-  subtitle: 'Minecraft agents with saved memory and persistent jobs',
-  description: 'A Minecraft Java plugin whose named agents remember conversations and carry out gathering, mining and building jobs using shared supplies',
+  kind: 'Minecraft Java Edition · Paper plugin',
+  subtitle: 'Agents with shared supplies and saved jobs',
+  description: 'A woodcutter can gather timber for a builder, leave planks in a shared store and pick up unfinished work after a server restart.',
   image: '/projects/genecraft.png',
-  imageAlt: 'GeneCraft in Minecraft: a woodcutter agent accepts a request to gather 32 logs and save planks to shared supplies',
-  imageCaption: 'A woodcutter accepting a gathering job in Minecraft',
+  imageAlt: 'The woodcutter accepts an order for 32 logs in Minecraft chat.',
+  imageCaption: 'The woodcutter confirms the order in chat, while the server tracks how many logs actually reach the store.',
   github: 'https://github.com/shrut10/genecraft',
   release: 'https://github.com/shrut10/genecraft/releases/latest',
-  releaseButton: 'Get the plugin',
+  releaseButton: 'Plugin releases',
   stack: ['Java', 'Paper', 'Python', 'Agent memory'],
-  question: 'Persistent jobs in a shared world',
-  howHeading: 'In the game',
-  implementationHeading: 'Implementation',
-  motivation: 'GeneCraft connects conversation to actions in Minecraft, where a woodcutter can gather materials for a builder and their memory, jobs and supplies survive a server restart',
-  implementation: 'A local Python bridge interprets requests and the Paper plugin checks and runs the chosen action, allowing gathering, mining and building to continue locally without a model call for every block',
-  limits: 'Minecraft Java Edition and a Paper server are required, with an optional local bridge and an eligible ChatGPT account for AI chat, while the pathfinding demo works without an AI account',
+  question: 'What survives a restart?',
+  howHeading: 'Building a cabin with two agents',
+  implementationHeading: 'What the server controls',
+  motivation: 'If a builder is halfway through a cabin when the player logs off, the next session needs more than the conversation. GeneCraft saves the work order and supplies alongside each agent’s goals and short memories.',
+  implementation: 'The Paper plugin handles movement, mining and construction, checking each action against limits on distance, materials and block placement. An optional Python bridge lets a language model interpret requests, but the model cannot run server commands.',
+  limits: 'The cabin example runs on a Minecraft Java Edition server with Paper and needs no AI account. Conversation and planning with a language model require the bridge and an eligible ChatGPT account.',
   affiliation: 'An independent community project that is not an official Minecraft product or service and is not approved by or associated with Mojang or Microsoft',
   steps: [
-    { title: 'Give an agent a job', text: 'Use Minecraft chat to assign gathering, mining or building work to an agent with its own name and saved memory' },
-    { title: 'Watch the work', text: 'Agents move through the world and use shared supplies, with jobs paused when the player leaves the work area' },
-    { title: 'Resume or cancel a job', text: 'Goals, jobs and supplies persist across sessions, with progress checks and cancellation available through Minecraft chat' },
+    { title: 'Timber', text: 'A work order for 24 oak logs gives the woodcutter a target of 96 planks, four per log.' },
+    { title: 'Construction', text: 'The builder needs 86 oak planks for a cabin with a 5 × 5 floor. If the store runs short, construction waits for the next delivery.' },
+    { title: 'Interruptions', text: 'Work pauses when the player logs off or moves more than 32 blocks away. Cancelling a build returns any reserved blocks the builder has yet to place.' },
   ],
 };
 
 export const intentlab = {
   title: 'IntentLab',
-  subtitle: 'Classifying imagined hand movements from recorded EEG',
-  description: 'IntentLab was developed to see whether a model could tell left from right when someone imagined moving one hand, using three seconds of electrical activity recorded at the scalp',
+  subtitle: 'Imagined hand movements in recorded EEG',
+  description: 'IntentLab was developed to test whether three seconds of scalp EEG can tell us which hand someone was asked to imagine moving, and how often that prediction is useful enough to move a cursor.',
   live: 'https://intentlab-bci.vercel.app',
   github: 'https://github.com/shrut10/intentlab-bci',
   recognition: 'IntentLab in NeuroTechX’s Awesome BCI collection',
   recognitionUrl: 'https://github.com/NeuroTechX/awesome-bci#tutorials-and-project-ideas',
-  recognitionDetail: 'NeuroTechX included my demo in the Tutorials and Project Ideas section of Awesome BCI, along with a 20 minute exercise I wrote for anyone who wants to try it without a headset',
+  recognitionDetail: 'NeuroTechX lists IntentLab in its Awesome BCI collection. The accompanying exercise takes about 20 minutes and uses six recorded trials from one person to explore when the decoder should withhold a command.',
   recognitionContribution: 'https://github.com/NeuroTechX/awesome-bci/pull/100',
   teachingUrl: 'https://github.com/shrut10/intentlab-bci/blob/main/docs/TEACHING.md',
-  question: 'Would it work for someone new?',
-  motivation: 'If I put on a headset for the first time, how much would it need to know about me before I could use it? I wanted to see whether a model trained on other people’s EEG could recognise imagined movement without any practice recordings from the new person',
+  question: 'Can the decoder tell left from right for a new participant?',
+  motivation: 'A random split of recordings can put the same person in both training and testing. That makes it hard to tell how well a decoder would work the first time someone new tried it.',
   kind: 'EEG · Brain computer interfaces',
-  image: '/projects/intentlab.png?v=print-20261224',
+  image: '/projects/intentlab.png?v=ink-2',
   imageAlt: 'For participant 010 the decoder scores left at 53% and right at 47%, so it withholds the command at the 75% threshold',
-  detailHeadings: { community: 'Community resources', question: 'The main research question', demo: 'How to use it', result: 'What happened on the test set?', implementation: 'How it works' },
+  detailHeadings: {
+    community: 'Teaching and further reading',
+    question: 'The main research question',
+    demo: 'One recording at two thresholds',
+    result: 'Who got a response?',
+    implementation: 'Model selection and calibration',
+  },
   implementation: [
-    'I compared a compact convolutional neural network with simpler models, chose the network using the validation results, then exported it to ONNX so I could run it through FastAPI',
-    'How much difference would ten practice trials make? I compared two ways of using them and published the results for each person, along with an example for MOABB',
+    'The compact convolutional network scored highest on validation data, so it became the decoder in the demo. The web app runs the exported ONNX model through FastAPI.',
+    'A separate comparison used the first ten trials from each participant to adjust confidence, align the EEG signals or do both. Only the later recording runs counted towards the results.',
   ],
   researchUpdate: {
-    heading: 'Learning from unlabelled EEG',
-    description: 'Could I get away with fewer labelled examples if the network first learnt to reconstruct missing EEG channels? I compared that approach with training from scratch using either 252 or 2,832 labels, repeating each comparison with three random seeds',
-    detail: 'I used the validation set for this comparison, so I’d still need to repeat it on a fresh group of participants',
+    heading: 'Could unlabelled EEG reduce the need for labelled trials?',
+    description: 'Before learning left and right, one version of the network practised reconstructing missing EEG channels. A second version started from scratch with the same number of labelled trials.',
+    detail: 'With 252 labels, mean balanced accuracy on validation data was 52.51% after pretraining and 53.73% from scratch. With all 2,832 labels the scores were 55.43% and 56.18% respectively, averaged over three runs.',
     link: 'https://intentlab-bci.vercel.app/research/pretraining',
   },
   datasetName: 'PhysioNet’s EEG Motor Movement/Imagery Dataset',
   datasetUrl: 'https://physionet.org/content/eegmmidb/1.0.0/',
   datasetNote: 'This demo uses recordings from',
-  limitation: 'IntentLab only replays recorded EEG, so it can’t read your thoughts or connect to a live headset, and it isn’t a medical device',
+  limitation: 'The demo uses recorded trials without a live headset connection and cannot read thoughts or serve as a medical device.',
   result: '61.1%',
-  resultLabel: 'Balanced accuracy on unseen participants',
-  resultNote: 'Each hand and each participant count equally, with a 95% bootstrap interval of 55.8% to 66.6% against a 50% chance baseline',
-  evaluation: 'I kept all 21 test participants out of training and model selection so a familiar recording pattern from the same person couldn’t give the model a head start',
-  uncertainty: 'At the default 75% confidence threshold, the model got 24 of its 27 commands right, which sounds fairly convincing until you realise it sat out the other 918 trials',
-  reliability: 'If I were using those commands to turn left or right in a virtual world, I’d spend most of my time waiting, with a response on just 2.9% of the 945 trials',
-  validation: 'No confidence threshold met both the accuracy and coverage targets I set on the validation data',
+  resultLabel: 'Mean balanced accuracy on all trials',
+  resultNote: 'Both hands and all participants carry equal weight, with a 95% bootstrap interval of 55.8% to 66.6% against a 50% chance baseline.',
+  evaluation: 'Of the 106 participants, 63 supplied the training data and 22 the validation data used to choose a model. The remaining 21 contributed 45 trials each to the final test.',
+  uncertainty: 'At 75% confidence, 24 of the 27 commands matched the cue. One participant accounted for 20 of those commands, while 17 people never got a response.',
+  reliability: 'Lowering the threshold to 60% would have given 12 more people a response, at the cost of 38 additional commands in the wrong direction.',
+  validation: 'Neither figure justifies choosing a threshold after seeing the test results. On the separate validation data, no threshold reached 75% accuracy while retaining at least 20% of trials and at least 100 examples.',
+  outcomes: [
+    ['Correct commands', 24, 141],
+    ['Wrong hand', 3, 41],
+    ['No command', 918, 763],
+    ['People who got a command', '4 of 21', '16 of 21'],
+  ],
   steps: [
-    { title: 'Choose a recording', text: 'Pick a trial from the test set and check which hand the participant was asked to imagine moving' },
-    { title: 'Decode the signal', text: 'See which hand the model picks from the nine EEG channels and compare it with the recorded cue' },
-    { title: 'Change the threshold', text: 'If you keep the recording fixed and raise the minimum confidence, at what point does the model stop issuing a command?' },
+    { title: 'Participant 010, first trial', text: 'The cue asked this participant to imagine closing their left fist. The decoder gets three seconds of EEG from nine channels, with the cue kept aside for scoring.' },
+    { title: 'At 75% confidence', text: 'On this recording the compact network gives the left hand about 53% and the right hand 47%, so neither reaches the default 75% needed to move the cursor.' },
+    { title: 'At 50% confidence', text: 'Lowering the slider to 50% lets the cursor move left on exactly the same EEG. The slider changes which predictions count as commands, while the model scores stay fixed.' },
   ],
   stack: ['Python', 'PyTorch', 'ONNX', 'FastAPI', 'Parquet', 'Docker', 'GitHub Actions'],
 };
 
 export const projects = [
-  { id: 'tree-outages', kind: 'Consulting project · Exploratory data analysis', icon: 'sprout', title: 'Tree outages, woodland and wind', description: 'Exploratory data analysis using open source data, combining electricity fault records with woodland, terrain and weather data for an SSEN climate resilience consulting project at Baringa; I independently investigated this risk pathway during the EDA phase and proposed directions for future modelling', tags: ['Python', 'GeoPandas', 'xarray', 'Exploratory statistics'], image: '/projects/tree-outages.png', imageAlt: 'Notebook chart comparing daily wind gusts on tree related fault dates with other published electricity fault records', link: 'https://github.com/shrut10/Tree-Outage-Exploration' },
-  { id: 'comparison', kind: 'Machine learning · Individual coursework', icon: 'network', title: 'Neural network vs polynomial regression', description: 'A comparison on the same noisy data in which the polynomial model with five parameters had about 14% lower MSE on unseen data than the neural network, with an analysis, report and interactive plot', tags: ['PyTorch', 'NumPy', 'Plotly', 'pytest'], image: '/projects/model-comparison.png', imageAlt: 'Published comparison plot showing polynomial and neural network fits over the training and validation data', link: 'https://github.com/shrut10/Neural-Network-vs-Polynomial-Regression-for-Function-Approximation' },
-  { id: 'housing', kind: 'Group coursework', icon: 'house', title: 'House prices & neighbourhoods', description: 'A group project adding neighbourhood graph features to a neural network for California house prices, reducing test MSE from 0.2569 to 0.1672, or 34.9% relative to the baseline', tags: ['Python', 'scikit learn', 'Graph features'], link: 'https://github.com/shrut10/House-Price-Prediction' },
-  { id: 'pagerank', kind: 'Earlier project', icon: 'network', title: 'PageRank visualiser', description: 'A web crawler and SQLite link graph, with an iterative PageRank implementation and a D3 view of how pages connect', tags: ['Python', 'SQLite', 'PageRank', 'D3'], link: 'https://github.com/shrut10/pagerank' },
+  { id: 'tree-outages', kind: 'Consulting project · Exploratory data analysis', icon: 'sprout', title: 'Woodland and power cuts', description: 'A climate resilience study for SSEN at Baringa, combining published electricity fault records with woodland, terrain and wind data to investigate where and when trees disrupt supply.', tags: ['Python', 'GeoPandas', 'xarray', 'Exploratory statistics'], image: '/projects/tree-outages.png', imageAlt: 'Notebook chart comparing daily wind gusts on tree related fault dates with other published electricity fault records', link: 'https://github.com/shrut10/Tree-Outage-Exploration' },
+  { id: 'comparison', kind: 'Machine learning · Individual coursework', icon: 'network', title: 'Neural network vs polynomial regression', description: 'On the same noisy data, a polynomial with five coefficients achieved a validation mean squared error of 0.0307, compared with 0.0359 for a neural network with 5,345 parameters.', tags: ['PyTorch', 'NumPy', 'Plotly', 'pytest'], image: '/projects/model-comparison.png', imageAlt: 'Published comparison plot showing polynomial and neural network fits over the training and validation data', link: 'https://github.com/shrut10/Neural-Network-vs-Polynomial-Regression-for-Function-Approximation' },
+  { id: 'housing', kind: 'Group coursework', icon: 'house', title: 'House prices & neighbourhoods', description: 'Adding the average price and income of the ten nearest training neighbours to a California housing model reduced test mean squared error from 0.2569 to 0.1672.', tags: ['Python', 'scikit learn', 'Graph features'], link: 'https://github.com/shrut10/House-Price-Prediction' },
+  { id: 'pagerank', kind: 'Earlier project', icon: 'network', title: 'PageRank visualiser', description: 'A Python crawler stores links between pages in SQLite, computes PageRank over successive iterations and draws the resulting network in D3.', tags: ['Python', 'SQLite', 'PageRank', 'D3'], link: 'https://github.com/shrut10/pagerank' },
 ];
 
-// Ordered by professional relevance; homeUpdate entries appear above the first two on the homepage.
+// Both the home page and the writing index order these by date.
 export const posts = [
   {
     title: 'On Rogue Agents',
-    excerpt: 'An AI agent is told to keep trying. What happens when it treats the limits of its access as part of the problem? I look at what the Hugging Face breach tells us about permission and autonomy.',
+    excerpt: 'What happens when a software agent treats the limits of its access as part of the problem? The Hugging Face incident offers a case study in how agents interpret permission.',
     topic: 'AI agents & safety',
     published: '2026-10-18',
     link: 'https://medium.com/@rjayashruthi/on-rogue-agents-0623c9ae57c1',
@@ -158,10 +154,9 @@ export const posts = [
   },
   {
     title: 'Controlling generative environments with the mind: the role of world models',
-    excerpt: 'Exploring how brain computer interfaces could guide generative worlds, and what it would take to preserve human agency',
+    excerpt: 'How much control would a player have over a generated world if the software had to infer their intentions from brain signals?',
     topic: 'World models & brain computer interfaces',
     published: '2026-11-23',
-    homeUpdate: true,
     link: 'https://medium.com/@rjayashruthi/controlling-generative-environments-using-the-mind-58c88b088de1',
     image: {
       src: '/writing/world-model-architecture.png',
@@ -176,7 +171,7 @@ export const posts = [
   },
   {
     title: 'Controlling virtual worlds with brain computer interfaces',
-    excerpt: 'A chapter in Michio Kaku’s The Future of the Mind sent me from games controlled by brain signals to lucid dreaming, and to the question of what it would feel like to inhabit a world that responds to imagined movement.',
+    excerpt: 'Michio Kaku’s The Future of the Mind raises a question for virtual reality. What would it feel like to navigate a world that responds to imagined movement?',
     topic: 'Neurotechnology & VR',
     published: '2026-11-13',
     link: 'https://medium.com/@rjayashruthi/controlling-virtual-worlds-with-brain-computer-interfaces-427a6fb3cff7',
@@ -197,7 +192,7 @@ export const posts = [
   },
   {
     title: 'What Channel 4’s “Humans” might teach us about machine minds',
-    excerpt: 'I keep returning to Athena Morrow’s work in Humans and what it asks of us. How would we recognise a machine mind, especially when we want so badly to believe someone is still there?',
+    excerpt: 'Athena Morrow’s work in Humans raises the question of how grief might affect our judgement of what counts as a machine mind.',
     topic: 'Machine minds',
     published: '2025-04-04',
     link: 'https://medium.com/@rjayashruthi/what-channel-4s-humans-teaches-us-about-machine-minds-cc752e3f576f',
@@ -219,16 +214,10 @@ export const markovPaper = {
 
 export const about = {
   title: 'About',
-  intro: 'I’m Jayashruthi Rajesh Babu (Shruthi), a data science student at the University of Leeds, graduating in 2027, and this site brings together the software I build and the questions I write about',
-  paragraphs: [
-    'I built IntentLab to explore imagined movement decoding from recorded EEG, with a public demonstration for inspecting the predictions and their limits, and GeneCraft to experiment with agents that remember conversations and carry out work in Minecraft',
-    'IntentLab is included in NeuroTechX’s Awesome BCI resources, and during an internship in Baringa’s Solutions AI Lab I worked on exploratory data analysis for an SSEN climate resilience project',
-    'I’m open to AI and ML opportunities and collaborations involving neurotechnology or software agents, so please email me with a short description of the problem or project if you would like to work together',
-  ],
+  intro: 'I’m Jayashruthi Rajesh Babu, a final year data science student at the University of Leeds interested in machine learning for brain computer interfaces and software agents.',
 };
 
 export const contact = {
   title: 'Contact',
-  intro: 'Enquiries about AI and ML opportunities, research, collaborations and project work',
-  note: 'Please use the email address below for enquiries about research, projects or AI and ML opportunities',
+  note: 'If you’re interested in collaborating, have a question about the code or would like to discuss a graduate role, the easiest way to reach me is by email.',
 };

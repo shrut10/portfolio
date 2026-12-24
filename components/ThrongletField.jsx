@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { thronglets } from '@/content/site';
+import { useEffect, useRef, useState } from 'react';
+import styles from './ThrongletField.module.css';
 
 const WIDTH = 360;
 const HEIGHT = 256;
-const SETTLING_SECONDS = 4;
+const DROP_TIME = .36;
 const random = (low, high) => low + Math.random() * (high - low);
-const point = () => ({ x: random(38, 320), y: random(130, 231) });
 const palette = { o: '#ab702e', y: '#f6c855', l: '#ffe49a', b: '#538f9c', d: '#356574', w: '#fff9dd', k: '#323d30', r: '#dd8f57' };
 // Original 16 × 19 pixel sprites; each row is a row of pixels, not an image file.
 const sprite = [
@@ -18,7 +17,16 @@ const sprite = [
   '.....yyyyyy.....', '.....yy..yy.....', '....ooo..ooo....',
 ];
 
-function drawScene(ctx, creatures, time) {
+const apple = [
+  '....s.gg.', '....sgg..', '.rrrrrrr.', 'rwwrrrrrr', 'rwrrrrrrr',
+  'rrrrrrrro', 'orrrrrroo', '.orrrroo.', '..oo.oo..',
+];
+const heart = [
+  '.rr..rr.', 'rrrrrrrr', 'rwrrrrrr', 'rrrrrrrr', '.rrrrrr.', '..rrrr..', '...rr...',
+];
+const fruitColours = { s: '#583b2c', g: '#75a542', r: '#ed4035', o: '#b42827', w: '#ffd997' };
+
+function drawScene(ctx, creatures, time, thought, meal) {
   ctx.imageSmoothingEnabled = false;
   const rect = (colour, x, y, width, height) => {
     ctx.fillStyle = colour;
@@ -103,89 +111,216 @@ function drawScene(ctx, creatures, time) {
       rect(palette[pixel], x + (px + look) * 2, y + py * 2 + step, 2, 2);
     }));
   });
+  const icon = (rows, x, y) => rows.forEach((row, py) => {
+    [...row].forEach((key, px) => {
+      if (fruitColours[key]) rect(fruitColours[key], x + px * 2, y + py * 2, 2, 2);
+    });
+  });
+  if (thought) {
+    const x = Math.round(thought.owner.x);
+    const y = Math.round(thought.owner.y) - 62;
+    const cream = '#fff9dd';
+    rect(cream, x - 11, y - 13, 22, 26);
+    rect(cream, x - 15, y - 10, 30, 20);
+    rect(cream, x - 17, y - 6, 34, 12);
+    rect(cream, x + 6, y + 15, 5, 4);
+    rect(cream, x + 2, y + 21, 3, 2);
+    if (thought.fed) icon(heart, x - 8, y - 6);
+    else icon(apple, x - 9, y - 9);
+  }
+  if (meal) {
+    // The apple lands beside the walker, then rises to its mouth.
+    const height = 86 * (1 - Math.min(1, meal.age / DROP_TIME) ** 2);
+    const lift = Math.min(1, meal.bite / .2);
+    const x = meal.x + (meal.owner.x - meal.x) * lift;
+    const y = meal.y - height - lift * 9;
+    if (!lift) rect('#1d2d25', meal.x - 9, meal.y - 1, 18, 3);
+    icon(apple, x - 9, y - 18);
+  }
+}
+
+// Six small territories keep neighbours out of each other’s way, even during a feed.
+function newTarget(creature) {
+  const { left, top } = creature;
+  return { x: random(left, left + 76), y: random(top, top + 13) };
+}
+
+function walk(creature, target, distance) {
+  const dx = target.x - creature.x;
+  const dy = target.y - creature.y;
+  const remaining = Math.hypot(dx, dy);
+  creature.walking = remaining > distance;
+  if (dx) creature.direction = Math.sign(dx);
+  const fraction = creature.walking ? distance / remaining : 1;
+  creature.x += dx * fraction;
+  creature.y += dy * fraction;
 }
 
 export default function ThrongletField() {
   const canvas = useRef(null);
+  const controls = useRef(null);
+  const [paused, setPaused] = useState(null);
+  const [feeding, setFeeding] = useState(false);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
     const element = canvas.current;
     const ctx = element.getContext('2d');
     if (!ctx) return;
-    const creatures = Array.from({ length: 6 }, (_, i) => ({
-      x: 55 + (i % 3) * 119, y: 153 + Math.floor(i / 3) * 72,
-      target: point(), wait: i * .45, phase: i * 3, direction: 1,
-      walking: false,
-    }));
+    const creatures = Array.from({ length: 6 }, (_, i) => {
+      const left = 32 + (i % 3) * 110;
+      const top = i < 3 ? 130 : 220;
+      const creature = {
+        x: left + 32, y: top + 10, left, top,
+        wait: i * .45, phase: i * 3, direction: 1, walking: false,
+      };
+      creature.target = newTarget(creature);
+      return creature;
+    });
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let still = preference.matches;
     let inView = false;
-    let frame = 0;
-    let last = null;
+    let frame;
+    let last;
     let time = 0;
-    const draw = () => drawScene(ctx, creatures, time);
-    const rest = () => creatures.forEach(creature => { creature.walking = false; });
+    let meal = null;
+    let thought = { owner: creatures[1], fed: false, until: 4 };
+    let nextThought = random(8, 12);
+    let lastFed;
+    const draw = () => drawScene(ctx, creatures, time, thought, meal);
+    function hungry() {
+      const choices = creatures.filter(c => c !== lastFed);
+      return choices[Math.floor(Math.random() * choices.length)];
+    }
+
+    function finishMeal() {
+      lastFed = meal.owner;
+      lastFed.walking = false;
+      lastFed.wait = 1.5;
+      lastFed.target = newTarget(lastFed);
+      thought = { owner: lastFed, fed: true, until: time + 1.5 };
+      nextThought = time + random(4, 7);
+      meal = null;
+      setFeeding(false);
+      setCount(n => n + 1);
+    }
+
+    function feed() {
+      if (meal && !still) return;
+      if (!meal) {
+        const owner = thought && !thought.fed ? thought.owner : hungry();
+        const direction = owner.x < owner.left + 38 ? 1 : -1;
+        const x = owner.left + (direction > 0 ? 76 : 0);
+        const y = owner.top + 9;
+        owner.direction = direction;
+        owner.walking = false;
+        meal = { owner, x, y, target: { x: x - direction * 12, y }, age: 0, bite: 0 };
+        thought = null;
+        setFeeding(true);
+      }
+      if (still) finishMeal();
+      draw();
+    }
 
     function update(dt) {
       time += dt;
-      creatures.forEach(creature => {
-        creature.wait -= dt;
-        const dx = creature.target.x - creature.x;
-        const dy = creature.target.y - creature.y;
-        const distance = Math.hypot(dx, dy);
-        creature.walking = creature.wait <= 0 && distance > 2;
-        if (creature.walking) {
-          const step = Math.min(distance, 12 * dt);
-          creature.x += dx / distance * step;
-          creature.y += dy / distance * step;
-          creature.direction = dx < 0 ? -1 : 1;
-        } else if (distance <= 2) {
-          creature.target = point();
-          creature.wait = random(1, 3);
+      if (thought && time >= thought.until) thought = null;
+      if (!meal && time >= nextThought) {
+        thought = { owner: hungry(), fed: false, until: time + 3 };
+        nextThought = time + random(8, 12);
+      }
+      for (const creature of creatures) {
+        if (creature === meal?.owner) {
+          meal.age += dt;
+          if (meal.age < DROP_TIME) continue;
+          walk(creature, meal.target, 38 * dt);
+          if (!creature.walking) meal.bite += dt;
+          if (meal.bite > .46) finishMeal();
+        } else if (creature.wait > 0) {
+          creature.wait -= dt;
+        } else {
+          walk(creature, creature.target, 12 * dt);
+          if (!creature.walking) {
+            creature.target = newTarget(creature);
+            creature.wait = random(1, 3);
+          }
         }
-      });
+      }
     }
 
     function tick(now) {
-      if (last === null) last = now;
+      if (last == null) last = now;
       if (now - last >= 65) {
-        update(Math.min((now - last) / 1000, SETTLING_SECONDS - time));
+        update(Math.min((now - last) / 1000, .12));
         last = now;
-        if (time >= SETTLING_SECONDS) rest();
         draw();
       }
-      if (time < SETTLING_SECONDS) frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     }
 
     function sync() {
       cancelAnimationFrame(frame);
       last = null;
-      // The scene settles once, then remains still without needing a pause control.
-      if (!preference.matches && inView && !document.hidden && time < SETTLING_SECONDS) {
-        frame = requestAnimationFrame(tick);
-      } else {
-        rest();
-      }
+      if (!still && inView && !document.hidden) frame = requestAnimationFrame(tick);
       draw();
     }
 
+    function pause(value) {
+      still = value;
+      setPaused(value);
+      sync();
+    }
+
+    const onPreference = () => pause(preference.matches);
+    controls.current = { feed, toggle: () => pause(!still) };
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
     observer.observe(element);
-    preference.addEventListener('change', sync);
+    preference.addEventListener('change', onPreference);
     document.addEventListener('visibilitychange', sync);
-    draw();
+    onPreference();
     return () => {
+      controls.current = null;
       cancelAnimationFrame(frame);
       observer.disconnect();
-      preference.removeEventListener('change', sync);
+      preference.removeEventListener('change', onPreference);
       document.removeEventListener('visibilitychange', sync);
     };
   }, []);
 
-  return <figure className="creature-field">
-    <canvas ref={canvas} width={WIDTH} height={HEIGHT} role="img" aria-label="Six golden pixel creatures in a misty Pacific Northwest forest clearing with dark fir trees, mountain ridges and wet ground" />
-    <blockquote className="field-quote">
-      <p>“{thronglets.quote}”</p>
-      <footer>{thronglets.speaker} · <cite><a href={thronglets.sourceUrl} target="_blank" rel="noopener noreferrer">{thronglets.source}</a></cite></footer>
-    </blockquote>
-  </figure>;
+  return (
+    <div className={styles.field}>
+      <canvas
+        ref={canvas}
+        width={WIDTH}
+        height={HEIGHT}
+        role="img"
+        aria-label="Six golden Thronglets in a clearing among fir trees"
+      />
+      <div className={styles.copy}>
+        <h2>Thronglets</h2>
+        <p>
+          {paused
+            ? 'With the scene paused, you can feed a Thronglet straight away and a heart will appear above its head.'
+            : 'Dropping an apple gives one Thronglet a new destination, with first dibs going to whoever has an apple in their thought bubble.'}
+        </p>
+        <div className="button-row">
+          <button
+            type="button"
+            className="button button-green"
+            disabled={paused === null}
+            aria-disabled={feeding && !paused}
+            onClick={() => controls.current?.feed()}
+          >
+            {paused ? 'Feed an apple' : 'Drop an apple'}
+          </button>
+          <button type="button" className="button" disabled={paused === null} onClick={() => controls.current?.toggle()}>
+            {paused ? 'Play' : 'Pause'}
+          </button>
+        </div>
+        <span role="status" className="sr-only">
+          {feeding ? 'A Thronglet is on its way to the apple' : `Apples eaten: ${count}`}
+        </span>
+      </div>
+    </div>
+  );
 }

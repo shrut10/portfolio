@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
-  <path fill="#f4ebd7" d="M0 0h1200v630H0z"/>
-  <path d="M48 117 588 119 1150 117 1153 120 840 121 423 120 46 121ZM46 501 436 502 1120 500 1155 503 1111 504 597 504 49 505Z" fill="#201d1b"/>
   <defs>
-    <clipPath id="stamp"><path d="M38 11h98v98H38z"/></clipPath>
+    <linearGradient id="shade">
+      <stop stop-color="#060f10" stop-opacity=".94"/>
+      <stop offset=".34" stop-color="#060f10" stop-opacity=".84"/>
+      <stop offset=".66" stop-color="#060f10" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <image x="38" y="11" width="196" height="196" clip-path="url(#stamp)" xlink:href="art/nubia.webp"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#201d1b" font-weight="bold">
-    <text x="1149" y="73" text-anchor="end" font-size="27">jayashruthi.com</text>
-    <text x="47" y="281" font-size="77" letter-spacing="-3">Jayashruthi</text>
-    <text x="47" y="363" font-size="77" letter-spacing="-3">Rajesh Babu</text>
-    <text x="49" y="575" font-size="31" fill="#143e34">Brain computer interfaces, machine learning and software agents</text>
-  </g>
-  <g transform="rotate(.65 846 315)">
-    <image x="536" y="161" width="607" height="303.5" xlink:href="art/valley.webp"/>
-    <path d="M535 160h609v306H535Z" stroke="#201d1b" stroke-width="2.5" fill="none"/>
-    <path d="M528 155 1150 153 1151 470 528 472Z" stroke="#201d1b" fill="none"/>
-  </g>
+  <image width="1200" height="630" xlink:href="art/hills.webp" preserveAspectRatio="xMidYMid slice"/>
+  <path d="M0 0H1200V630H0Z" fill="url(#shade)"/>
+  <svg x="58" y="50" width="112" height="112" viewBox="0 0 100 100" overflow="hidden">
+    <image xlink:href="art/nubia-mage.webp" width="200" height="200"/>
+  </svg>
+  <text font-family="Georgia,serif" font-size="46" fill="#fff4dc" x="78" y="254">IntentLab</text>
+  <text font-family="Georgia,serif" font-size="46" fill="#fff4dc" x="78" y="342">GeneCraft</text>
+  <text font-family="Georgia,serif" font-size="46" fill="#fff4dc" x="78" y="430">Woodland and power cuts</text>
+  <text font-family="sans-serif" font-size="28" fill="#f4cc83" x="80" y="550">jayashruthi.com</text>
 </svg>

@@ -21,7 +21,7 @@ npm run build
 npm start
 ```
 
-Pages are pre-rendered. Client JavaScript handles navigation and a canvas landscape with six creatures inspired by Thronglets. The passive scene moves for up to four seconds while visible, then remains still; reduced-motion preferences show a still scene from the start. Only the landscape and its attributed quote are displayed. Email links open the visitor’s email application; there is no contact form backend.
+Pages are pre-rendered. The homepage includes a threshold comparison based on archived EEG predictions and an interactive clearing where visitors can feed the creatures or pause the scene. Contact links on About open the visitor’s email app.
 
 ## Edit the website
 
@@ -33,6 +33,6 @@ The `main` branch of `shrut10/portfolio` is connected to Vercel and serves **jay
 
 ## Design
 
-Arial, ink on warm paper and a landscape with a winding river run through the site. Nubia sits above the page as a clay puppet with four poses. The Home link still works with reduced motion, and readers can reach the menu with the keyboard and close it with Escape.
+Alegreya headings and Source Sans 3 text sit over a moonlit valley. Nubia links home and cycles through four clay poses. Reduced motion keeps the landscape and puppet still and starts the clearing paused.
 
 The landscape and puppet sheet live in `public/art`. Rebuild the share preview with `npm run social-image` if either changes.

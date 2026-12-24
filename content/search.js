@@ -10,12 +10,12 @@ export const search = {
   pages: {
     home: {
       path: '/',
-      title: 'Jayashruthi Rajesh Babu (Shruthi) | BCI & Agentic AI',
-      description: 'Jayashruthi Rajesh Babu (Shruthi / Jaya) builds BCI and agentic AI projects, including IntentLab and GeneCraft, and explores neuroscience and EEG decoding',
+      title: 'Projects and writing | Jayashruthi Rajesh Babu',
+      description: 'Recorded EEG experiments in IntentLab, persistent Minecraft agents in GeneCraft, and research into electricity outages, woodland and wind.',
     },
     about: {
       path: '/about',
-      title: 'About Jayashruthi Rajesh Babu | Shruthi & Jaya',
+      title: 'About and contact | Jayashruthi Rajesh Babu',
       description: 'Jayashruthi Rajesh Babu, also known as Shruthi or Jaya, builds IntentLab and GeneCraft and welcomes AI and ML opportunities and collaborations in neurotechnology and software agents',
     },
     projects: {
@@ -27,7 +27,7 @@ export const search = {
       path: '/projects/intentlab',
       title: 'IntentLab: EEG & BCI | Jayashruthi Rajesh Babu',
       description: 'IntentLab by Jayashruthi Rajesh Babu (Shruthi): recorded EEG motor imagery decoding, model evaluation and a public demo, listed in NeuroTechX’s Awesome BCI',
-      image: '/projects/intentlab.png?v=print-20261224',
+      image: '/projects/intentlab.png?v=ink-2',
       imageAlt: 'IntentLab recorded EEG decoding and confidence controls, a BCI project by Jayashruthi Rajesh Babu',
       imageWidth: 1440, imageHeight: 990,
     },
@@ -43,11 +43,6 @@ export const search = {
       path: '/blog',
       title: 'Neuroscience & AI Writing | Jayashruthi Rajesh Babu',
       description: 'Essays by Jayashruthi Rajesh Babu (Shruthi) on AI agent safety, brain computer interfaces, digital brain simulation and machine minds, plus a paper on Markov processes',
-    },
-    contact: {
-      path: '/contact',
-      title: 'Contact Jayashruthi Rajesh Babu | Shruthi',
-      description: 'Contact Jayashruthi Rajesh Babu, also known as Shruthi or Jaya, about BCI, neurotechnology, agentic AI, machine learning projects and graduate opportunities',
     },
   },
 };

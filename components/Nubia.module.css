@@ -2,8 +2,8 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  background: url('/art/nubia.webp') 0 0 / 200% 200% no-repeat;
-  animation: look 6.5s steps(1, end) infinite;
+  background: url('/art/nubia-mage.webp') 0 0 / 200% 200% no-repeat;
+  animation: look 5.6s steps(1, end) infinite;
 }
 
 /* Hold each physical pose. The two lower cells are a tongue flick and a blink. */
