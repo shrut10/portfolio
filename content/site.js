@@ -15,11 +15,14 @@ export const profile = {
 };
 
 export const home = {
-  newsLabel: 'Research update',
-  newsTitle: 'Learning from unlabelled EEG',
-  newsText: 'IntentLab now includes a comparison of masked channel pretraining and learning from scratch, with timing measurements and an audit of a separate intracortical dataset',
-  newsButton: 'Explore IntentLab',
-  newsHref: '/projects/intentlab#pretraining',
+  intro: 'I’m Shruthi, a final year data science student at the University of Leeds. I’m curious about how we might navigate virtual worlds with brain signals and what software agents remember when we log off.',
+  moreAbout: 'More about me',
+  valleyAlt: 'A little black and white dog watches the sunset over a winding river, with pine trees, pink heather and cottages in the valley.',
+  newsLabel: 'IntentLab research',
+  newsTitle: 'Who gets to move the cursor?',
+  newsText: 'At 75% confidence my decoder got 24 of 27 commands right. When I plotted all 945 trials by participant, I realised the cursor would never have moved for 17 of the 21 people.',
+  newsButton: 'Explore the 945 trials',
+  newsHref: 'https://intentlab-bci.vercel.app/#trial-explorer',
   newsResourceLabel: 'Included in NeuroTechX’s Awesome BCI resources',
   projectsHeading: 'Projects',
   projectsIntro: 'Brain computer interfaces, AI agents and machine learning projects',
@@ -94,7 +97,7 @@ export const intentlab = {
   question: 'Would it work for someone new?',
   motivation: 'If I put on a headset for the first time, how much would it need to know about me before I could use it? I wanted to see whether a model trained on other people’s EEG could recognise imagined movement without any practice recordings from the new person',
   kind: 'EEG · Brain computer interfaces',
-  image: '/projects/intentlab.png?v=plex-20261224',
+  image: '/projects/intentlab.png?v=print-20261224',
   imageAlt: 'For participant 010 the decoder scores left at 53% and right at 47%, so it withholds the command at the 75% threshold',
   detailHeadings: { community: 'Community resources', question: 'The main research question', demo: 'How to use it', result: 'What happened on the test set?', implementation: 'How it works' },
   implementation: [

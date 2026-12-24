@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <filter id="fibres" color-interpolation-filters="sRGB">
+    <feTurbulence baseFrequency=".82" numOctaves="3" type="fractalNoise" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+    <feBlend in2="SourceGraphic" mode="multiply"/>
+  </filter>
+  <path fill="#f5eddb" filter="url(#fibres)" d="M0 0H300V300H0z"/>
+  <path stroke="#71552c" stroke-opacity=".16" stroke-width=".8" d="M26 50l2 1m78 116 1 2m-9 30-2 1m34-122 1 1m24-30 2-2m130 12-1 2m-123 194 2 1m57-121 1-1m29 94-1 2M8 225l1 2m72 42-2-2M92 18l2 1m94-7 1 1m63 60 2 1m41 118-2 1M33 137l1-1"/>
+</svg>

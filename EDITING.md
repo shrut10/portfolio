@@ -8,7 +8,7 @@ The source repository is [shrut10/portfolio](https://github.com/shrut10/portfoli
 
 This is the main file for changing the wording. [Open the copy file on GitHub](https://github.com/shrut10/portfolio/edit/main/content/site.js), or open it in any text editor. Change the words, then commit to `main` to update the live site through Vercel.
 
-The quickest places to start are `home.newsTitle` and `home.newsText` (the homepage update), `about.intro` and `about.paragraphs` (the professional biography), and `ui.projectsIntro` (the projects page tagline). The old `profile.introduction` and `profile.welcome` fields are no longer displayed on the homepage.
+Start with `home.intro` (the introduction beside the landscape), `home.newsTitle` and `home.newsText` (the homepage update), `about.intro` and `about.paragraphs` (the professional biography), and `ui.projectsIntro` (the projects page tagline). The old `profile.introduction` and `profile.welcome` fields are no longer displayed on the homepage.
 
 | What you want to change | Find this in `content/site.js` |
 | --- | --- |
@@ -48,7 +48,9 @@ You can use paragraphs that sound like you. Keep the measured results, dataset a
 - `lib/seo.js`: connects the pages, Person identity, GitHub/LinkedIn profiles and projects using structured data.
 - `app/layout.jsx`: shared metadata, crawl settings and the Person/website information. Individual page files use `pageMetadata(...)`.
 - `components/ThrongletField.jsx`: the canvas landscape, original sprites and brief settling movement. The field is passive and displays only the scene and its attributed quote.
-- `app/styles/globals.css`: colours, fonts, borders, spacing and button styling. The black palette and IBM Plex font families are at the top. The shared layout and control styles are defined in the same file.
+- `app/styles/globals.css`: colours, fonts, borders, spacing and button styling. The paper and ink colours and Arial font stack are at the top.
+- `components/Nubia.jsx` and `components/Nubia.module.css` control the clay stamp and the timing of its poses. The 2 × 2 sheet is `public/art/nubia.webp`. The reduced motion option holds the first pose.
+- `public/art/valley.webp` is the landscape. Update `home.valleyAlt` when changing its subject. The nearby SVGs supply the paper grain, ink rules and decorative motifs.
 - `components/FeaturedProject.jsx`: the GeneCraft and IntentLab feature layouts; their text comes from `content/site.js`.
 - `public/projects/`: your GeneCraft screenshot, an actual capture of the IntentLab demo, the tree outage exploration chart and the published model comparison figure.
 - `public/social-card.svg` and `public/social-card.png`: the preview image used when the site is shared. If you edit the SVG, regenerate the PNG with `npm run social-image`.
@@ -136,4 +138,4 @@ These are structural and editorial references, with patterns adapted to this sit
 - [Christopher Olah](https://colah.github.io/about.html): a concise statement of the actual technical work informed the About page’s focus.
 - [Chip Huyen](https://huyenchip.com/): connections between projects, practical work and collaboration informed the About page’s structure.
 - [Bruno Olshausen](https://rctn.org/bruno/): direct access to research, software and contact information informed the emphasis on evidence and useful links.
-- [Incompetech](https://incompetech.com/): concrete project updates informed the editorial approach, while the black interface reference supplied by the site owner informed the visual direction.
+- [Incompetech](https://incompetech.com/): concrete project updates informed the editorial approach, while the owner’s visual references informed the clay stamp and printed landscape.

@@ -1,8 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <path fill="#000" d="M0 0h1200v630H0z"/>
-  <text x="90" y="172" font-family="IBM Plex Serif, Georgia, serif" font-style="italic" font-weight="600" font-size="74" fill="#ededed">shruthi</text>
-  <path stroke="#2c2c2c" d="M90 222h1020"/>
-  <text x="90" y="320" font-family="IBM Plex Sans, Helvetica Neue, sans-serif" font-size="34" fill="#39ff14">Brain computer interfaces and agentic AI</text>
-  <text x="90" y="386" font-family="IBM Plex Sans, Helvetica Neue, sans-serif" font-size="29" fill="#b1b1b1">IntentLab / GeneCraft / Writing</text>
-  <text x="90" y="538" font-family="IBM Plex Sans, Helvetica Neue, sans-serif" font-size="25" fill="#b1b1b1">jayashruthi.com</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <path fill="#f4ebd7" d="M0 0h1200v630H0z"/>
+  <path d="M48 117 588 119 1150 117 1153 120 840 121 423 120 46 121ZM46 501 436 502 1120 500 1155 503 1111 504 597 504 49 505Z" fill="#201d1b"/>
+  <defs>
+    <clipPath id="stamp"><path d="M38 11h98v98H38z"/></clipPath>
+  </defs>
+  <image x="38" y="11" width="196" height="196" clip-path="url(#stamp)" xlink:href="art/nubia.webp"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#201d1b" font-weight="bold">
+    <text x="1149" y="73" text-anchor="end" font-size="27">jayashruthi.com</text>
+    <text x="47" y="281" font-size="77" letter-spacing="-3">Jayashruthi</text>
+    <text x="47" y="363" font-size="77" letter-spacing="-3">Rajesh Babu</text>
+    <text x="49" y="575" font-size="31" fill="#143e34">Brain computer interfaces, machine learning and software agents</text>
+  </g>
+  <g transform="rotate(.65 846 315)">
+    <image x="536" y="161" width="607" height="303.5" xlink:href="art/valley.webp"/>
+    <path d="M535 160h609v306H535Z" stroke="#201d1b" stroke-width="2.5" fill="none"/>
+    <path d="M528 155 1150 153 1151 470 528 472Z" stroke="#201d1b" fill="none"/>
+  </g>
 </svg>

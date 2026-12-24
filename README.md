@@ -33,6 +33,6 @@ The `main` branch of `shrut10/portfolio` is connected to Vercel and serves **jay
 
 ## Design
 
-A pure black background, neon green links, cyan and lilac accents, compact section headings and square bordered buttons. IBM Plex Sans and the italic IBM Plex Serif wordmark are served from the site itself. Original canvas sprites and SVG icons are used; no extracted game artwork is included.
+Arial, ink on warm paper and a landscape with a winding river run through the site. Nubia sits above the page as a clay puppet with four poses. The Home link still works with reduced motion, and readers can reach the menu with the keyboard and close it with Escape.
 
-The layout adapts restrained forum and technical personal-site patterns: clear sections, links before supporting metadata, visible button borders and subtle pressed states. Keyboard focus styles, a skip link, a mobile menu with Escape support and reduced-motion styling are included.
+The landscape and puppet sheet live in `public/art`. Rebuild the share preview with `npm run social-image` if either changes.
