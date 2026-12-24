@@ -14,12 +14,6 @@ export const profile = {
   degree: 'BSc Data Science · University of Leeds · 2027',
 };
 
-export const home = {
-  eeg: 'Decoding imagined hand movements from EEG',
-  agents: 'Minecraft agents that remember unfinished jobs',
-  wind: 'Wind and terrain on days with tree faults',
-};
-
 // Headings, navigation and short labels used across the site.
 export const ui = {
   navigation: [{ href: '/', label: 'Home' }, { href: '/projects', label: 'Projects' }, { href: '/blog', label: 'Writing' }, { href: '/about', label: 'About' }],
@@ -125,6 +119,30 @@ export const intentlab = {
   stack: ['Python', 'PyTorch', 'ONNX', 'FastAPI', 'Parquet', 'Docker', 'GitHub Actions'],
 };
 
+// Only these two projects appear on the homepage and in its search preview.
+export const featuredProjects = [
+  { project: intentlab, href: '/projects/intentlab', summary: 'Decoding imagined hand movements from recorded EEG' },
+  { project: genecraft, href: '/projects/genecraft', summary: 'Minecraft agents that share supplies and remember unfinished jobs' },
+];
+
+export const updates = [
+  {
+    published: '2026-12-24',
+    headline: 'IntentLab now shows results for all 945 test trials',
+    href: intentlab.live + '/#trial-explorer',
+  },
+  {
+    published: '2026-10-26',
+    headline: 'Testing EEG pretraining with 252 labelled trials',
+    href: intentlab.researchUpdate.link,
+  },
+  {
+    published: '2026-10-08',
+    headline: 'IntentLab is featured in NeuroTechX’s Awesome BCI list',
+    href: intentlab.recognitionUrl,
+  },
+];
+
 export const projects = [
   { id: 'tree-outages', kind: 'Consulting project · Exploratory data analysis', icon: 'sprout', title: 'Woodland and power cuts', description: 'A climate resilience study for SSEN at Baringa, combining published electricity fault records with woodland, terrain and wind data to investigate where and when trees disrupt supply.', tags: ['Python', 'GeoPandas', 'xarray', 'Exploratory statistics'], image: '/projects/tree-outages.png', imageAlt: 'Notebook chart comparing daily wind gusts on tree related fault dates with other published electricity fault records', link: 'https://github.com/shrut10/Tree-Outage-Exploration' },
   { id: 'comparison', kind: 'Machine learning · Individual coursework', icon: 'network', title: 'Neural network vs polynomial regression', description: 'On the same noisy data, a polynomial with five coefficients achieved a validation mean squared error of 0.0307, compared with 0.0359 for a neural network with 5,345 parameters.', tags: ['PyTorch', 'NumPy', 'Plotly', 'pytest'], image: '/projects/model-comparison.png', imageAlt: 'Published comparison plot showing polynomial and neural network fits over the training and validation data', link: 'https://github.com/shrut10/Neural-Network-vs-Polynomial-Regression-for-Function-Approximation' },
@@ -133,7 +151,7 @@ export const projects = [
 ];
 
 // Both the home page and the writing index order these by date.
-export const posts = [
+const posts = [
   {
     title: 'On Rogue Agents',
     excerpt: 'What happens when a software agent treats the limits of its access as part of the problem? The Hugging Face incident offers a case study in how agents interpret permission.',
@@ -205,6 +223,8 @@ export const posts = [
     },
   },
 ];
+
+export const essays = [...posts].sort((a, b) => b.published.localeCompare(a.published));
 
 export const markovPaper = {
   title: 'Structural dependencies in Markov processes',

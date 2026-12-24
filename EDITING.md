@@ -2,7 +2,9 @@
 
 ## Project pages and writing
 
-Edit `content/site.js` for project details, writing, the short project descriptions on the homepage and the contact details on About. Keep dates in ISO format because the homepage sorts the three newest essays by publication date. The featured project order lives in `app/page.jsx` and search entries live in `content/search.js`. Check `lib/seo.js` when changing titles or URLs.
+Edit `content/site.js` for project details, writing, the short project descriptions on the homepage and the contact details on About. Keep dates in ISO format because the homepage sorts the three newest essays by publication date. The `updates` list contains dated headlines and links, newest first. Use `featuredProjects` for the two projects on the homepage, and `projects` for the rest of the catalogue. Only featured entries appear in the homepage search list. Search descriptions live in `content/search.js`.
+
+For an essay thumbnail, put the original in `public/writing` and retain the source and licence in the post’s `image` object. Use `fit: 'contain'` for diagrams. The writing archive includes the image credits. Project previews use the existing screenshot path in each project’s `image` field. Check `lib/seo.js` when changing titles or URLs.
 
 About contains the biography and contact links. The old `/contact` route redirects to `/about#contact`.
 

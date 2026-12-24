@@ -1,15 +1,11 @@
 import WritingList from '@/components/WritingList';
-import { markovPaper, posts, profile, ui } from '@/content/site';
+import { markovPaper, essays, profile, ui } from '@/content/site';
 import StructuredData from '@/components/StructuredData';
 import { pageMetadata, pageData } from '@/lib/seo';
 
 export const metadata = pageMetadata('writing');
 
 export default function Writing() {
-  const essays = posts
-    .map(({ title, excerpt, topic, published, link }) => ({ title, excerpt, topic, published, link }))
-    .sort((a, b) => b.published.localeCompare(a.published));
-
   return (
     <>
       <StructuredData data={pageData('writing')} />
@@ -24,7 +20,19 @@ export default function Writing() {
       </header>
       <section className="page-section" aria-labelledby="essay-archive">
         <div className="section-heading"><h2 id="essay-archive">Essays</h2></div>
-        <WritingList posts={essays} compact />
+        <WritingList posts={essays} />
+        <details className="credits">
+          <summary>Image credits</summary>
+          <ul>
+            {essays.filter(post => post.image?.credit).map(({ image, link }) => (
+              <li key={link}>
+                {image.creditUrl ? <a href={image.creditUrl}>{image.credit}</a> : image.credit}
+                {image.licence && <> · <a href={image.licence.url}>{image.licence.label}</a></>}
+                {image.creditNote && <> · {image.creditNote}</>}
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
       <section className="page-section" aria-labelledby="maths-paper">
         <div className="section-heading"><h2 id="maths-paper">Mathematics</h2></div>

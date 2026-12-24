@@ -11,7 +11,7 @@ export const search = {
     home: {
       path: '/',
       title: 'Projects and writing | Jayashruthi Rajesh Babu',
-      description: 'Recorded EEG experiments in IntentLab, persistent Minecraft agents in GeneCraft, and research into electricity outages, woodland and wind.',
+      description: 'IntentLab’s EEG experiments, GeneCraft’s Minecraft agents and recent writing on brain computer interfaces and world models.',
     },
     about: {
       path: '/about',
