@@ -51,24 +51,25 @@ function wind(ctx, t) {
 
 function waterfall(ctx,t) {
   // Water curls out over the lip, then accelerates down the left cliff.
-  for (let i=0; i<8; i++) {
-    const offset = i-3.5;
+  const strands = 12;
+  for (let i=0; i<strands; i++) {
+    const offset = i - (strands - 1)/2;
     for (let j=0; j<3; j++) {
       const p = (t * (1.23 + .012*i) + .618*i + j/3 + .18*sin(i*4+j)) % 1;
-      const y = 344 + (p*.32 + p*p*.68)*210 + offset*1.35;
-      const x = 314 + 15*(1-(1-p)**5) + 15*p*p + offset*(4.5+p*1.3) + 1.5*sin(p*9+i);
+      const y = 320 + (p*.32 + p*p*.68)*225 + offset*.9;
+      const x = 299 + 16*(1-(1-p)**5) + 23*p*p + offset*(5.7+p*2.5) + 1.5*sin(p*9+i);
       const length = 5 + p*10 + 2*sin(3*i+j);
-      const a = -.33*(1-p)**7 + .065*sin(p*11+i);
+      const a = -.68*(1-p)**7 - .08 + .065*sin(p*11+i);
       const bright = offset > 0;
       oval(ctx,x+1,y+2,3.4,length,bright?'#8aa9b162':'#3258695c',a);
       oval(ctx,x-1,y,2.6,length,bright?'#effcff77':'#badbf966',a);
       oval(ctx,x-2,y-2,1,length*.54,'#e7ffff55',a);
     }
   }
-  for (let i=0; i<21; i++) {
+  for (let i=0; i<29; i++) {
     const p=(t*1.9+i*.618)%1, sign=i%2?1:-1;
-    const x=344 + sign*(i%7*3 + p*(24+i%5*6));
-    const y=572 - 4*p*(1-p)*(8+i%8*3) + 7*p;
+    const x=340 + sign*(i%7*5 + p*(30+i%5*6));
+    const y=568 - 4*p*(1-p)*(12+i%8*3) + 8*p;
     const r=1.5+(i%5)*.68;
     oval(ctx,x,y,r,r*1.45,'#b8dcddbd',sign*(1.1-2*p));
     oval(ctx,x-1,y-1,r*.61,r*.89,'#f4fffbbe');
@@ -76,7 +77,7 @@ function waterfall(ctx,t) {
   for (let i=0;i<3;i++) {
     const p=(t*.65 + i/3)%1;
     ctx.beginPath();
-    ctx.ellipse(357,580+6*p,36+97*p,5+18*p,0,-.26,1.94+i*.29);
+    ctx.ellipse(355,585+4*p,77+72*p,13+9*p,0,-.26,1.94+i*.29);
     ctx.lineWidth = 3-1.6*p;
     ctx.strokeStyle = 'rgba(156,210,240,' + (.7*(1-p)) + ')';
     ctx.stroke();
