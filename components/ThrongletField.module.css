@@ -8,7 +8,7 @@
   padding: 0;
   border: 0;
   display: block;
-  background: #101635 url('/art/twilight.webp') center / cover;
+  background: #101635 url('/art/close-clearing.webp') center / cover;
   touch-action: manipulation;
 }
 .stage canvas { width: 100%; }
