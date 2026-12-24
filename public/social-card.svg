@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="black"/>
   <svg x="55" y="54" width="178" height="178" viewBox="0 0 100 100" overflow="hidden">
-    <image xlink:href="art/nubia-mage.webp" width="200" height="200"/>
+    <image xlink:href="art/nubia-hat.webp" width="200" height="200"/>
   </svg>
   <rect x="276" y="60" width="852" height="452" fill="#0c0d0d" stroke="#41563a" stroke-width="2"/>
   <rect x="276" y="60" width="852" height="90" fill="#10160e" stroke="#41563a" stroke-width="2"/>

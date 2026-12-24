@@ -56,10 +56,7 @@ export default function Home() {
       <section className="panel notebook" aria-labelledby="experiment-title">
         <ThresholdStudy lab={intentlab.live} />
       </section>
-      <details className="toy-panel">
-        <summary>Thronglets <span>Interactive sketch</span></summary>
-        <ThrongletField />
-      </details>
+      <ThrongletField />
     </>
   );
 }

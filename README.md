@@ -21,7 +21,7 @@ npm run build
 npm start
 ```
 
-Pages are pre-rendered. The homepage includes a threshold comparison based on archived EEG predictions and an interactive clearing where visitors can feed the creatures or pause the scene. Contact links on About open the visitor’s email app.
+Pages are pre-rendered. The homepage includes a threshold comparison based on archived EEG predictions and an interactive clearing where visitors can drop apples with a click, tap or the keyboard. Contact links on About open the visitor’s email app.
 
 ## Edit the website
 
@@ -33,6 +33,6 @@ The `main` branch of `shrut10/portfolio` is connected to Vercel and serves **jay
 
 ## Design
 
-The portfolio uses compact dark panels with Comic Sans MS and a local Comic Neue fallback. Nubia links home from the corner and cycles through four clay poses. Reduced motion keeps her still. The interactive sketch opens on request.
+The portfolio uses compact dark panels with Comic Sans MS and a local Comic Neue fallback. Nubia links home from the corner and cycles through four clay poses. Reduced motion keeps her still. The clearing animates only while visible and respects reduced motion.
 
 The puppet sheet lives in `public/art`. Rebuild the share preview with `npm run social-image` after changing it.

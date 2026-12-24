@@ -76,7 +76,7 @@ h2 > a:hover, h3 > a:hover { color: var(--accent); }
 .footer-inner a:last-child { margin-left: auto; }
 .text-link { display: inline-flex; align-items: center; gap: .55em; min-height: 44px; font-size: .93rem; }
 .arrow { font: 400 1.1rem/1 system-ui, sans-serif; color: var(--thread, var(--accent)); flex: none; }
-.panel, .detail-section, .results-board, .writing-paper, .essays, .about-story, .toy-panel {
+.panel, .detail-section, .results-board, .writing-paper, .essays, .about-story {
   min-width: 0; padding: var(--pad); background: var(--panel); border: 1px solid var(--edge);
 }
 
@@ -116,7 +116,7 @@ a:is(:hover,:focus-visible) .thumbnail { border-color: var(--thread, var(--accen
 .project-index { --thread: var(--accent); --edge: #41563a; --cap: #10160e; }
 .recent { --thread: var(--lilac); --edge: #50445f; --cap: #151119; }
 .notebook { --thread: var(--honey); --edge: #5d4f38; --cap: #19150f; }
-.index-panels .panel, .notebook, .toy-panel { padding: 0; }
+.index-panels .panel, .notebook { padding: 0; }
 .panel-head {
   display: flex; align-items: center; gap: .85rem; background: var(--cap);
   padding: .15rem var(--pad); border-bottom: 1px solid var(--edge);
@@ -143,7 +143,7 @@ a:is(:hover,:focus-visible) .thumbnail { border-color: var(--thread, var(--accen
 .recent h3 { font-size: 1rem; line-height: 1.37; font-weight: 400; }
 time { font-size: .81rem; }
 .essay-copy time { margin: 0 0 .2rem; display: block; color: var(--lilac); }
-.notebook, .toy-panel { margin-top: var(--gap); }
+.notebook { margin-top: var(--gap); }
 .experiment { display: grid; grid-template-columns: 1fr 1.17fr; gap: 1.8rem; padding: var(--pad); font-size: .93rem; }
 .settings h3 { margin-bottom: .4rem; }
 .settings label { display: flex; justify-content: space-between; margin-top: .92rem; color: var(--ink); }
@@ -151,16 +151,14 @@ time { font-size: .81rem; }
 .settings input { width: 100%; display: block; accent-color: var(--honey); min-height: 32px; margin: 0; }
 .impact, .outcomes p { font-size: .88rem; color: var(--muted); }
 .outcomes { display: flex; flex-direction: column; }
-.trial-columns { display: flex; height: clamp(118px, 11vw, 156px); gap: clamp(2px,.28vw,4px); margin-block: .65rem; }
+.trial-columns { display: flex; flex-grow: 1; height: clamp(118px, 11vw, 156px); gap: clamp(2px,.28vw,4px); margin-block: .65rem; }
 .trial-columns svg { width: 100%; height: 100%; min-width: 0; background: #303537; }
 .trial-key { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .87rem; }
 .trial-key span::before { content: ''; display: inline-block; width: .6rem; height: .6rem; margin-right: .38rem; background: var(--mint); }
 .trial-key span:nth-child(2)::before { background: var(--coral); }
 .trial-key span:last-child::before { background: #303537; outline: 1px solid #80898c; }
-.toy-panel summary { padding: .72rem var(--pad); color: var(--ink); }
-.toy-panel summary:hover { color: var(--accent); }
-.toy-panel summary span { margin-left: .6rem; font-size: .86rem; color: var(--muted); }
-.toy-panel > div { border-top: 1px solid var(--rule); padding: var(--pad); }
+.study-links { padding: 0 var(--pad) var(--pad); }
+.study-links a:is(:hover, :focus-visible) { text-decoration: underline; color: var(--honey); }
 
 /* Project notes and essays */
 .section-heading, .writing-heading, .writing-paper { display: flex; gap: 1rem; align-items: center; justify-content: space-between; }

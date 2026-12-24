@@ -75,7 +75,7 @@ export const intentlab = {
   question: 'Can the decoder tell left from right for a new participant?',
   motivation: 'A random split of recordings can put the same person in both training and testing. That makes it hard to tell how well a decoder would work the first time someone new tried it.',
   kind: 'EEG · Brain computer interfaces',
-  image: '/projects/intentlab.png?v=ink-2',
+  image: '/projects/intentlab.png?v=comic-1',
   imageAlt: 'For participant 010 the decoder scores left at 53% and right at 47%, so it withholds the command at the 75% threshold',
   detailHeadings: {
     community: 'Teaching and further reading',

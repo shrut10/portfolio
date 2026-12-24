@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import results from '@/content/thresholds.json';
 
@@ -19,7 +20,7 @@ export default function ThresholdStudy({ lab }) {
     <div className="experiment">
       <div className="settings">
         <h3>When does the cursor move?</h3>
-        <p>The decoder guesses which hand someone imagined moving. A higher confidence threshold filters out some mistakes, but it also blocks correct guesses.</p>
+        <p>I used recorded EEG to predict whether someone imagined moving their left or right hand. The cursor would move in that direction only if the model’s confidence reached the cutoff below.</p>
         <label htmlFor="minimum">Minimum confidence <strong>{threshold}%</strong></label>
         <input id="minimum" type="range" min="50" max="95" step="2.5" value={threshold}
           onChange={e => setThreshold(e.target.valueAsNumber)}
@@ -32,7 +33,7 @@ export default function ThresholdStudy({ lab }) {
         </p>
       </div>
       <div className="outcomes">
-        <p>Each column shows 45 recorded trials for one person.</p>
+        <p>Each column shows 45 trials from one person left out of training. The slider changes which predictions count as commands.</p>
         <div className="trial-columns" aria-hidden="true">
           {counts.map(([hit,miss],i) => (
             <svg key={i} viewBox="0 0 1 45" preserveAspectRatio="none">
@@ -47,6 +48,9 @@ export default function ThresholdStudy({ lab }) {
           <span>{945-correct-wrong} withheld</span>
         </div>
       </div>
+    </div>
+    <div className="study-links">
+      <Link className="button button-green" href="/projects/intentlab">More on IntentLab <span aria-hidden="true">→</span></Link>
     </div>
   </>;
 }

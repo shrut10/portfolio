@@ -2,7 +2,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  background: url('/art/nubia-mage.webp') 0 0 / 200% 200% no-repeat;
+  background: url('/art/nubia-hat.webp') 0 0 / 200% 200% no-repeat;
   animation: look 7.3s steps(1, end) infinite;
 }
 
