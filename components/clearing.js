@@ -14,7 +14,7 @@ export function oval(ctx, x, y, rx, ry, colour, angle = 0) {
 // clearing, bending the soft ends more than the woody part of each branch.
 const boughs = [
   [126, 86, -92, 93, 16], [148, 108, -2, 137, 19], [174, 106, 44, 149, 18],
-  [247, 159, 54, 119, 16], [284, 190, 84, 111, 12], [256, 15, 62, 106, 13],
+  [222, 139, 34, 108, 16], [248, 142, 58, 81, 12], [256, 15, 62, 106, 13],
   [1464, 60, -106, 113, 15], [1494, 52, -66, 105, 13], [1531, 15, -25, 124, 17],
   [1564, 167, -76, 130, 18], [1627, 112, -27, 108, 14],
   [1552, 319, -111, 143, 18], [1607, 302, -51, 118, 17],
@@ -49,36 +49,41 @@ function wind(ctx, t) {
   ctx.restore();
 }
 
-function waterfall(ctx,t) {
-  // Water curls out over the lip, then accelerates down the left cliff.
-  const strands = 12;
-  for (let i=0; i<strands; i++) {
-    const offset = i - (strands - 1)/2;
-    for (let j=0; j<3; j++) {
-      const p = (t * (1.23 + .012*i) + .618*i + j/3 + .18*sin(i*4+j)) % 1;
-      const y = 320 + (p*.32 + p*p*.68)*225 + offset*.9;
-      const x = 299 + 16*(1-(1-p)**5) + 23*p*p + offset*(5.7+p*2.5) + 1.5*sin(p*9+i);
-      const length = 5 + p*10 + 2*sin(3*i+j);
-      const a = -.68*(1-p)**7 - .08 + .065*sin(p*11+i);
-      const bright = offset > 0;
-      oval(ctx,x+1,y+2,3.4,length,bright?'#8aa9b162':'#3258695c',a);
-      oval(ctx,x-1,y,2.6,length,bright?'#effcff77':'#badbf966',a);
-      oval(ctx,x-2,y-2,1,length*.54,'#e7ffff55',a);
+function waterfall(ctx, t) {
+  // Follow the curved lip, then spread the strands as they accelerate towards the pool.
+  const strands = 18;
+  for (let i = 0; i < strands; i++) {
+    const lane = 2 * i / (strands - 1) - 1;
+    for (let j = 0; j < 3; j++) {
+      const p = (t * (1.07 + .06*sin(i*4)) + .618*i + j/3 + .18*sin(i*4+j)) % 1;
+      const curl = 1 - (1-p)**7;
+      const drop = .32*p + .68*p*p;
+      const y = 234 + 329*drop + 5*lane;
+      const halfWidth = 43 + 25*curl + 23*drop;
+      const x = 522 + 17*curl + 4*drop + lane*halfWidth + 1.7*sin(p*9+i);
+      const length = 6 + p*13 + 2*sin(3*i+j);
+      const angle = -(.55 + .48*lane)*(1-p)**7 - .07*lane + .05*sin(p*11+i);
+      oval(ctx, x+1, y+2, 3.7, length, '#32586936', angle);
+      oval(ctx, x-1, y, 3, length, i%2 ? '#effcff6d' : '#badbf955', angle);
+      oval(ctx, x-2, y-2, 1.2, length*.54, '#e7ffff55', angle);
     }
   }
-  for (let i=0; i<29; i++) {
-    const p=(t*1.9+i*.618)%1, sign=i%2?1:-1;
-    const x=340 + sign*(i%7*5 + p*(30+i%5*6));
-    const y=568 - 4*p*(1-p)*(12+i%8*3) + 8*p;
-    const r=1.5+(i%5)*.68;
-    oval(ctx,x,y,r,r*1.45,'#b8dcddbd',sign*(1.1-2*p));
-    oval(ctx,x-1,y-1,r*.61,r*.89,'#f4fffbbe');
+
+  // Spray rebounds on both sides of the wider foam at the foot of the falls.
+  for (let i = 0; i < 39; i++) {
+    const p = (t*1.9 + i*.618) % 1;
+    const side = i%2 ? 1 : -1;
+    const x = 543 + side*(i%9*10 + p*(30+i%5*7));
+    const y = 592 - 4*p*(1-p)*(16+i%8*4) + 11*p;
+    const r = 1.7 + (i%5)*.72;
+    oval(ctx, x, y, r, r*1.45, '#b8dcddbd', side*(1.1-2*p));
+    oval(ctx, x-1, y-1, r*.61, r*.89, '#f4fffbbe');
   }
-  for (let i=0;i<3;i++) {
-    const p=(t*.65 + i/3)%1;
+  for (let i = 0; i < 3; i++) {
+    const p = (t*.65 + i/3) % 1;
     ctx.beginPath();
-    ctx.ellipse(355,585+4*p,77+72*p,13+9*p,0,-.26,1.94+i*.29);
-    ctx.lineWidth = 3-1.6*p;
+    ctx.ellipse(547, 618 + 2*p, 116 + 47*p, 13 + 13*p, 0, -.19, 1.94 + i*.29);
+    ctx.lineWidth = 3 - 1.6*p;
     ctx.strokeStyle = 'rgba(156,210,240,' + (.7*(1-p)) + ')';
     ctx.stroke();
   }
@@ -136,7 +141,7 @@ function birds(ctx,t) {
       if (x < 325 || x > 1350) continue;
       const phase = t*(10.2+j*.52) + j*2.8;
       const beat = Math.min(1,Math.max(0, .55+sin(t*1.43+j*.76)));
-      // Skim above the two tall firs, then swoop through the gap by the moon.
+      // Skim above the cliff and firs, then swoop through the gap by the moon.
       const gap = Math.max(0, 1 - ((x-1080)/305)**2);
       const y = 82 + 121*gap*gap + dy + i*18 + 7*cos(t+j) + 2*beat*cos(phase);
       ctx.save();

@@ -52,7 +52,7 @@ function animate(canvas) {
   view.observe(canvas);
   motion.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
-  woods.src = '/art/close-clearing.webp?v=2';
+  woods.src = '/art/close-clearing.webp?v=3';
   poses.src = '/art/walkers.webp';
   apple.src = '/art/apple.webp';
   Promise.all([woods.decode(), apple.decode(), poses.decode()]).then(() => {
