@@ -18,7 +18,9 @@ The generator checks 945 unique trials and 21 participants. At 60% the chart sho
 
 ## Layout and motion
 
-The landscape in `public/art/hills.webp` sits behind the page. The four poses in `public/art/nubia-mage.webp` are timed in `components/Nubia.module.css`. After changing either image, run `npm run social-image` and check the generated preview. Global styles live in `app/styles/globals.css`.
+The portfolio uses Comic Sans MS and loads the bundled Comic Neue files when the system lacks it. The desktop menu sits beside the project list. Smaller screens keep the links in a row above the panels. The four poses in `public/art/nubia-mage.webp` are timed in `components/Nubia.module.css`. The sketch waits inside a closed disclosure. Global styles live in `app/styles/globals.css`.
+
+After changing Nubia or the featured project titles, update `public/social-card.svg` as needed, run `npm run social-image` and check the generated preview.
 
 ## Checks
 

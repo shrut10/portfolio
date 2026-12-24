@@ -3,15 +3,15 @@
   width: 100%;
   aspect-ratio: 1;
   background: url('/art/nubia-mage.webp') 0 0 / 200% 200% no-repeat;
-  animation: look 5.6s steps(1, end) infinite;
+  animation: look 7.3s steps(1, end) infinite;
 }
 
 /* Hold each physical pose. The two lower cells are a tongue flick and a blink. */
 @keyframes look {
-  0%, 23%, 67%, 85%, 100% { background-position: 0 0; }
-  20%, 64%, 83% { background-position: 100% 100%; }
-  36%, 55% { background-position: 100% 0; }
-  49% { background-position: 0 100%; }
+  0%, 19%, 25%, 73%, 100% { background-position: 0 0; }
+  17%, 23%, 71% { background-position: 100% 100%; }
+  40%, 59%, 88% { background-position: 100% 0; }
+  52% { background-position: 0 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .puppet { animation: none; }

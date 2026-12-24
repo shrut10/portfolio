@@ -1,15 +1,12 @@
 const sharp = require('sharp');
 const { readFile } = require('node:fs/promises');
 
-// librsvg cannot read external images from a buffer. Embed the same static
-// artwork used on the homepage when rendering the share preview.
+// Inline the four poses so the SVG renderer can crop the first one.
 async function render() {
-  let template = await readFile('public/social-card.svg', 'utf8');
-  for (const path of ['art/hills.webp', 'art/nubia-mage.webp']) {
-    const image = await sharp('public/' + path).png().toBuffer();
-    template = template.replace(path, 'data:image/png;base64,' + image.toString('base64'));
-  }
-  await sharp(Buffer.from(template)).png().toFile('public/social-card.png');
+  const template = await readFile('public/social-card.svg', 'utf8');
+  const puppet = await sharp('public/art/nubia-mage.webp').png().toBuffer();
+  const svg = template.replace('art/nubia-mage.webp', 'data:image/png;base64,' + puppet.toString('base64'));
+  await sharp(Buffer.from(svg)).png().toFile('public/social-card.png');
   console.log('Updated public/social-card.png');
 }
 

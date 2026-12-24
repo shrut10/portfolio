@@ -33,6 +33,6 @@ The `main` branch of `shrut10/portfolio` is connected to Vercel and serves **jay
 
 ## Design
 
-Alegreya headings and Source Sans 3 text sit over a moonlit valley. Nubia links home and cycles through four clay poses. Reduced motion keeps the landscape and puppet still and starts the clearing paused.
+The portfolio uses compact dark panels with Comic Sans MS and a local Comic Neue fallback. Nubia links home from the corner and cycles through four clay poses. Reduced motion keeps her still. The interactive sketch opens on request.
 
-The landscape and puppet sheet live in `public/art`. Rebuild the share preview with `npm run social-image` if either changes.
+The puppet sheet lives in `public/art`. Rebuild the share preview with `npm run social-image` after changing it.

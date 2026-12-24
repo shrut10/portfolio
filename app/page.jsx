@@ -19,9 +19,12 @@ export default function Home() {
   return (
     <>
       <StructuredData data={pageData('home')} />
-      <section className="selection" aria-labelledby="selected">
-        <div className="project-index">
-          <h1 id="selected" className="overline">Selected projects</h1>
+      <div className="index-panels">
+        <section className="panel project-index" aria-labelledby="selected">
+          <div className="panel-head">
+            <h1 id="selected">Selected projects</h1>
+            <Link href="/projects" className="text-link">All projects <span aria-hidden="true">→</span></Link>
+          </div>
           <ul>
             {selection.map(([title,detail,href]) => {
               const outside = href.startsWith('https:');
@@ -35,12 +38,6 @@ export default function Home() {
               );
             })}
           </ul>
-          <Link href="/projects" className="index-link">All projects <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
-      <div className="reading-desk">
-        <section className="panel notebook" aria-labelledby="experiment-title">
-          <ThresholdStudy lab={intentlab.live} />
         </section>
         <section className="panel recent" aria-labelledby="essays">
           <div className="panel-head">
@@ -59,7 +56,13 @@ export default function Home() {
           </ul>
         </section>
       </div>
-      <section className="panel toy-panel" aria-label="Thronglets"><ThrongletField /></section>
+      <section className="panel notebook" aria-labelledby="experiment-title">
+        <ThresholdStudy lab={intentlab.live} />
+      </section>
+      <details className="toy-panel">
+        <summary>Thronglets <span>Interactive sketch</span></summary>
+        <ThrongletField />
+      </details>
     </>
   );
 }
