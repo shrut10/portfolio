@@ -27,7 +27,7 @@ export const search = {
       path: '/projects/intentlab',
       title: 'IntentLab: EEG & BCI | Jayashruthi Rajesh Babu',
       description: 'IntentLab by Jayashruthi Rajesh Babu (Shruthi): recorded EEG motor imagery decoding, model evaluation and a public demo, listed in NeuroTechX’s Awesome BCI',
-      image: '/projects/intentlab.png?v=comic-1',
+      image: '/projects/intentlab.png?v=moon-1',
       imageAlt: 'IntentLab recorded EEG decoding and confidence controls, a BCI project by Jayashruthi Rajesh Babu',
       imageWidth: 1440, imageHeight: 990,
     },

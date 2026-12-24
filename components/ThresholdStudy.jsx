@@ -19,6 +19,7 @@ export default function ThresholdStudy({ lab }) {
     </div>
     <div className="experiment">
       <div className="settings">
+        <span aria-hidden="true" className="clay-hand" />
         <h3>When does the cursor move?</h3>
         <p>I used recorded EEG to predict whether someone imagined moving their left or right hand. The cursor would move in that direction only if the model’s confidence reached the cutoff below.</p>
         <label htmlFor="minimum">Minimum confidence <strong>{threshold}%</strong></label>
@@ -37,8 +38,8 @@ export default function ThresholdStudy({ lab }) {
         <div className="trial-columns" aria-hidden="true">
           {counts.map(([hit,miss],i) => (
             <svg key={i} viewBox="0 0 1 45" preserveAspectRatio="none">
-              <rect width="1" y={45-hit} height={hit} fill="var(--mint)" />
-              <rect width="1" y={45-hit-miss} height={miss} fill="var(--coral)" />
+              <rect width="1" y={45-hit} height={hit} fill="var(--accent)" />
+              <rect width="1" y={45-hit-miss} height={miss} fill="var(--red)" />
             </svg>
           ))}
         </div>

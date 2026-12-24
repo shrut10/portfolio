@@ -2,18 +2,8 @@ import { WIDTH, HEIGHT, oval } from './clearing';
 
 const random = (low, high) => low + Math.random() * (high - low);
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
-const palette = { o: '#ab702e', y: '#f6c855', l: '#ffe49a', b: '#538f9c', d: '#356574', w: '#fff9dd', k: '#323d30', r: '#dd8f57' };
-// Original 16 × 19 pixel sprites; each row is a row of pixels, not an image file.
-const sprite = [
-  '......yy........', '.....ylly.......', '..yyyyllyyyyyy..', '.oyylllllyylllo.',
-  '.oyylllllyylllo.', '..oyylllllyyyo..', '...yllllllly....', '...ywwlywwly....',
-  '...ywklywkly....', '...ywklywkly....', '...ylllollly....', '....yllllly.....',
-  '...yybbbbbbyy...', '..ylybbbbbblyl..', '...yybddbdbyy...', '.....bbbbbb.....',
-  '.....yyyyyy.....', '.....yy..yy.....', '....ooo..ooo....',
-];
 
-// The original six pixel walkers keep their silhouettes and colours. The
-// front row is closer to the camera, so both feet and apples scale with depth.
+// The near row is closer to the camera, so both feet and apples scale with depth.
 const scaleAt = y => 6.4 + (y - 650) / 110;
 const distance = (a,b) => Math.hypot(b.x-a.x,b.y-a.y);
 const homes = [[258,743],[520,842],[719,689],[961,816],[1175,722],[1391,854]];
@@ -35,40 +25,26 @@ function shadow(ctx, x, y, width, alpha) {
   ctx.restore();
 }
 
-function drawWalker(ctx, walker, t) {
-  const { x,y,id,step,direction,fed } = walker;
+// Anchor each exposure on the midline of the tunic and the planted foot.
+// Measurements are fractions of one cell on the original 1254px sheet.
+const centres = [334/627, 292/627, 335/627, 292/627];
+const soles = [572/627, 573/627, 574/627, 574/627];
+
+function drawWalker(ctx, walker, poses, t) {
+  const { x, y, id, step, direction, fed } = walker;
   const scale = scaleAt(y);
-  shadow(ctx,x,y,scale*10,.85);
   const blink = (t + id*1.67) % (4.7+id*.12) < .145;
   const hop = fed > 0 ? 2.5 * Math.sin(fed*Math.PI/.52) : 0;
   const chew = walker.meal?.bite > 0 ? Math.sin(walker.meal.bite*22)*.6 : 0;
+  const pose = blink ? 3 : step > 0 ? 1 : step < 0 ? 2 : 0;
+  const cell = poses.naturalWidth/2;
+  const size = scale*21.5;
+  shadow(ctx, x, y, scale*9, .92 - hop*.12);
   ctx.save();
-  ctx.translate(Math.round(x), Math.round(y - scale*(19 + Math.abs(step)*.45 + hop)));
-  ctx.scale(scale,scale);
-  ctx.translate(-8,0);
-  for (let row=0; row<sprite.length; row++) {
-    for (let col=0;col<16;col++) {
-      const key = sprite[row][col];
-      if (!palette[key]) continue;
-      let colour = palette[key];
-      if (row>=7 && row<=9 && (key==='k'||key==='w')) {
-        const pupil = col === (direction < 0 ? 4 : 5) || col === (direction < 0 ? 8 : 9);
-        colour = blink ? (row===9 ? palette.o : palette.l)
-          : pupil && row>7 ? palette.k : palette.w;
-      }
-      const top = row + (row<12 ? chew : row>=17 ? Math.min(0,col<8?step:-step) : 0);
-      ctx.fillStyle = colour;
-      ctx.fillRect(col,top,1.05,1.05);
-      if (!palette[sprite[row-1]?.[col]]) {
-        ctx.fillStyle='#fff5ce99';
-        ctx.fillRect(col,top,1,.38);
-      }
-      if (!palette[sprite[row+1]?.[col]]) {
-        ctx.fillStyle='#69381570';
-        ctx.fillRect(col,top+.5,1,.5);
-      }
-    }
-  }
+  ctx.translate(Math.round(x), Math.round(y - scale*(Math.abs(step)*.45 + hop - chew)));
+  ctx.scale(direction, 1);
+  ctx.drawImage(poses, pose%2*cell, Math.floor(pose/2)*cell, cell, cell,
+    -size*centres[pose], -size*soles[pose], size, size);
   ctx.restore();
 }
 
@@ -154,10 +130,10 @@ export function advance(walkers, fruit, dt, still) {
   }
 }
 
-export function drawCast(ctx, walkers, fruit, sheet, t) {
+export function drawCast(ctx, walkers, fruit, sheet, poses, t) {
   // Paint from the back of the stage to the front, including airborne fruit.
   for (const item of [...walkers,...fruit].sort((a,b)=>a.y-b.y)) {
-    if (item.home) drawWalker(ctx,item,t);
+    if (item.home) drawWalker(ctx,item,poses,t);
     else drawFruit(ctx,sheet,item);
   }
 }

@@ -11,6 +11,7 @@ function animate(canvas) {
   ctx.setTransform(canvas.width / WIDTH, 0, 0, canvas.height / HEIGHT, 0, 0);
   const woods = new Image();
   const apple = new Image();
+  const poses = new Image();
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const walkers = makeWalkers();
   const fruit = [];
@@ -25,7 +26,7 @@ function animate(canvas) {
     if (!still) time += dt;
     advance(walkers, fruit, dt, still);
     paintSet(ctx, woods, time);
-    drawCast(ctx, walkers, fruit, apple, time);
+    drawCast(ctx, walkers, fruit, apple, poses, time);
     // Hold each exposure for a tenth of a second. Reduced motion gives the
     // visitor just the discrete bite frames after a deliberate interaction.
     if (!still || fruit.length) {
@@ -51,9 +52,10 @@ function animate(canvas) {
   view.observe(canvas);
   motion.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
-  woods.src = '/art/clearing.webp';
+  woods.src = '/art/twilight.webp';
+  poses.src = '/art/walkers.webp';
   apple.src = '/art/apple.webp';
-  Promise.all([woods.decode(),apple.decode()]).then(() => {
+  Promise.all([woods.decode(), apple.decode(), poses.decode()]).then(() => {
     if (disposed) return;
     ready = true;
     sync();
